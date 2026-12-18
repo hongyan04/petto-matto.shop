@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petto Mato Pet Essentials Shop | Smart Voice Ordering • Ipoh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F8F3EA',
+              200: '#EFE5D5',
+            },
+            terracotta: {
+              50: '#FFF4EF',
+              100: '#FFE4D6',
+              500: '#E06D3B',
+              600: '#C95727',
+              700: '#A6431A',
+            },
+            forest: {
+              800: '#1F362D',
+              900: '#15251F',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom animations for voice wave visualizer & smooth drawer transitions */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+    .voice-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      background-color: rgba(224, 109, 59, 0.45);
+      animation: pulseRing 1.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+      z-index: 0;
+    }
+
+    @keyframes waveBar {
+      0%, 100% { height: 6px; }
+      50% { height: 24px; }
+    }
+    .wave-bar {
+      width: 4px;
+      border-radius: 9999px;
+      background: #E06D3B;
+      animation: waveBar 0.9s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.2s; }
+
+    /* Hide scrollbar for horizontal category bar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-cream-50 text-forest-900 font-sans antialiased selection:bg-terracotta-100 selection:text-terracotta-700">
+
+  <!-- Toast Notification Banner (Non-blocking replacement for alert) -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- Top Store Info & Marketplace Bar -->
+  <div class="bg-forest-900 text-cream-100 text-xs py-2 px-4 border-b border-forest-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4 flex-wrap">
+        <span class="flex items-center gap-1.5">
+          <i class="fa-solid fa-location-dot text-terracotta-500"></i>
+          <span>17, Jalan S.A. Lingam, Ipoh Garden South, 31400 Ipoh</span>
+        </span>
+        <a href="tel:+60143030997" class="hidden md:flex items-center gap-1.5 hover:text-terracotta-500 transition">
+          <i class="fa-solid fa-phone text-terracotta-500"></i>
+          <span>+60 14-303 0997</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="hidden sm:inline text-cream-200/80" data-i18n="alsoAvailable">Also on:</span>
+        <a href="https://shopee.com.my/search?keyword=Petto%20Mato%20Pet%20Store" target="_blank" rel="noopener" class="px-2.5 py-0.5 rounded-full bg-[#EE4D2D]/20 text-[#FF8A70] border border-[#EE4D2D]/40 hover:bg-[#EE4D2D] hover:text-white transition font-medium">
+          Shopee
+        </a>
+        <a href="https://www.lazada.com.my/catalog/?q=Petto+Mato" target="_blank" rel="noopener" class="px-2.5 py-0.5 rounded-full bg-[#0F146D]/40 text-[#93A5FF] border border-[#4D6BFF]/40 hover:bg-[#1A23A8] hover:text-white transition font-medium">
+          Lazada
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="sticky top-0 z-30 bg-cream-50/95 backdrop-blur-md border-b border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-terracotta-500 to-amber-600 text-white flex items-center justify-center shadow-md shadow-terracotta-500/20 group-hover:scale-105 transition">
+          <i class="fa-solid fa-paw text-lg sm:text-xl"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-extrabold text-base sm:text-xl tracking-tight text-forest-900 leading-none">Petto Mato</h1>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-terracotta-100 text-terracotta-700">Ipoh</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-forest-800/70 font-medium mt-0.5">Pet Essentials Shop • 智能语音宠物店</p>
+        </div>
+      </a>
+
+      <!-- Search Input (Desktop) -->
+      <div class="hidden md:flex flex-1 max-w-md mx-4 relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-forest-800/40 text-sm"></i>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search Barf King, kibble, tofu litter, treats..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500/40 focus:border-terracotta-500 transition"
+        />
+      </div>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Bilingual UI Switcher -->
+        <button
+          id="ui-lang-toggle"
+          onclick="toggleUILanguage()"
+          class="px-3 py-2 rounded-xl bg-white border border-cream-200 hover:border-terracotta-500 text-xs sm:text-sm font-semibold text-forest-900 flex items-center gap-1.5 shadow-sm transition"
+          title="Switch Display Language (EN / 中文)"
+        >
+          <i class="fa-solid fa-language text-terracotta-500 text-base"></i>
+          <span id="ui-lang-label">EN / 中文</span>
+        </button>
+
+        <!-- Quick Focus Voice Button -->
+        <button
+          onclick="scrollToVoicePanel()"
+          class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-terracotta-50 border border-terracotta-200 text-terracotta-700 hover:bg-terracotta-100 text-xs sm:text-sm font-semibold transition"
+        >
+          <i class="fa-solid fa-microphone text-terracotta-500"></i>
+          <span data-i18n="voiceOrderBtn">Voice Order</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button
+          onclick="toggleCartDrawer(true)"
+          class="relative flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-2xl bg-forest-900 hover:bg-forest-800 text-white text-xs sm:text-sm font-semibold shadow-md transition"
+        >
+          <i class="fa-solid fa-bag-shopping text-terracotta-400"></i>
+          <span class="hidden sm:inline" data-i18n="cartBtn">Basket</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-terracotta-500 text-white text-xs font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- Smart AI Voice Ordering Command Center (Hero Feature) -->
+    <section id="voice-assistant-section" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-forest-900 via-forest-800 to-[#273E34] text-white p-5 sm:p-8 shadow-xl border border-forest-800">
+      <!-- Decorative Paw Watermark -->
+      <i class="fa-solid fa-paw absolute -right-6 -bottom-8 text-[180px] text-white/[0.03] pointer-events-none rotate-12"></i>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <!-- Left Side: Voice Control & Live Feedback -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta-500/20 border border-terracotta-500/40 text-terracotta-200 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-terracotta-400 animate-ping"></span>
+            <span data-i18n="aiBadge">AI Smart Voice Ordering • 智能语音点单助手</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+            <span data-i18n="heroTitle">Order Pet Essentials Hands-Free by Voice!</span>
+          </h2>
+          <p class="text-cream-100/80 text-sm sm:text-base max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+            Speak naturally in English or Mandarin (e.g., “Add two Barf King chicken patties and one tofu cat litter” or “我要两包Barf King和绿茶猫砂”).
+          </p>
+
+          <!-- Voice Controls Row -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <!-- Primary Mic Trigger -->
+            <button
+              id="mic-trigger-btn"
+              onclick="toggleVoiceRecognition()"
+              class="relative flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 active:scale-95 text-white font-bold text-sm sm:text-base shadow-lg shadow-terracotta-500/30 transition cursor-pointer"
+            >
+              <i id="mic-icon" class="fa-solid fa-microphone text-lg"></i>
+              <span id="mic-btn-text">Start Voice Order</span>
+            </button>
+
+            <!-- Recognition Language Toggle -->
+            <div class="flex items-center bg-white/10 p-1 rounded-2xl border border-white/15">
+              <button
+                id="rec-lang-en"
+                onclick="setRecognitionLang('en-MY')"
+                class="px-3 py-2 rounded-xl text-xs font-bold bg-white text-forest-900 shadow-sm transition"
+              >
+                English (MY)
+              </button>
+              <button
+                id="rec-lang-zh"
+                onclick="setRecognitionLang('zh-CN')"
+                class="px-3 py-2 rounded-xl text-xs font-bold text-cream-100 hover:text-white transition"
+              >
+                中文 (普通话)
+              </button>
+              <button
+                id="rec-lang-yue"
+                onclick="setRecognitionLang('yue-Hant-HK')"
+                class="px-3 py-2 rounded-xl text-xs font-bold text-cream-100 hover:text-white transition"
+              >
+                广东话
+              </button>
+            </div>
+
+            <!-- Continuous Conversation Mode Toggle -->
+            <button
+              id="continuous-toggle-btn"
+              onclick="toggleContinuousMode()"
+              class="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-cream-100 transition"
+              title="Keep listening after each command"
+            >
+              <i id="continuous-icon" class="fa-solid fa-repeat text-cream-200/60"></i>
+              <span id="continuous-label">Auto-Loop: OFF</span>
+            </button>
+
+            <!-- TTS Voice Feedback Mute/Unmute -->
+            <button
+              id="tts-toggle-btn"
+              onclick="toggleTTS()"
+              class="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-cream-100 transition"
+              title="Toggle Voice Reply"
+            >
+              <i id="tts-icon" class="fa-solid fa-volume-high text-terracotta-400"></i>
+              <span id="tts-label">Voice Reply: ON</span>
+            </button>
+          </div>
+
+          <!-- Simulated / Text-to-Voice Fallback Input Bar -->
+          <div class="pt-2">
+            <label class="block text-xs text-cream-200/70 mb-1.5" data-i18n="fallbackLabel">
+              No mic or noisy room? Type or tap a sample voice command below:
+            </label>
+            <div class="flex gap-2">
+              <input
+                id="voice-text-fallback"
+                type="text"
+                placeholder="Type command e.g. 'Add 2 Barf King chicken and 1 cat shampoo'..."
+                class="flex-1 px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-cream-200/50 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-400"
+                onkeydown="if(event.key==='Enter') processSimulatedCommand()"
+              />
+              <button
+                onclick="processSimulatedCommand()"
+                class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-forest-900 font-bold text-xs sm:text-sm transition shrink-0"
+              >
+                <i class="fa-solid fa-paper-plane mr-1"></i>
+                <span data-i18n="sendCmdBtn">Run</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Demo Voice Command Pills -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="runDemoPhrase('Add two Barf King chicken patties and one tofu cat litter')" class="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-terracotta-500/30 border border-white/15 text-cream-100 transition flex items-center gap-1.5">
+              <span>🎤 "Add 2x Barf King Chicken & Tofu Litter"</span>
+            </button>
+            <button onclick="runDemoPhrase('我要付钱')" class="text-xs px-3 py-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 font-semibold transition flex items-center gap-1.5">
+              <span>💳 "我要付钱 / Pay Now"</span>
+            </button>
+            <button onclick="runDemoPhrase('我家狗狗皮肤有点痒，有什么推荐并帮我加一瓶')" class="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-terracotta-500/30 border border-white/15 text-cream-100 transition flex items-center gap-1.5">
+              <span>✨ "狗狗皮肤痒，推荐并加购一瓶"</span>
+            </button>
+            <button onclick="runDemoPhrase('Remove 1 Barf King chicken and show my basket total')" class="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-terracotta-500/30 border border-white/15 text-cream-100 transition flex items-center gap-1.5">
+              <span>🗑️ "Remove 1 Barf King & check total"</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Side: Live Voice Transcript & Assistant Response Console -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-black/25 backdrop-blur-md border border-white/15 p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-terracotta-500/20 border border-terracotta-500/40 flex items-center justify-center text-terracotta-400">
+                  <i class="fa-solid fa-robot"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <h3 class="text-sm font-bold text-white">Mato AI Voice Assistant</h3>
+                    <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Gemini AI</span>
+                  </div>
+                  <p id="voice-status-text" class="text-[11px] text-emerald-400 font-medium">Ready to listen • 准备就绪</p>
+                </div>
+              </div>
+
+              <!-- Animated Waveform Visualizer (Audio-Reactive) -->
+              <div id="voice-waveform" class="hidden items-center gap-1 h-7 px-2">
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+              </div>
+            </div>
+
+            <!-- Live Transcript Box -->
+            <div class="space-y-3 min-h-[165px] flex flex-col justify-between">
+              <div class="space-y-2.5 text-sm">
+                <div class="bg-white/5 rounded-xl p-3 border border-white/10">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[10px] uppercase tracking-wider text-cream-200/60">You said / 您的语音:</span>
+                    <span id="voice-confidence-badge" class="hidden text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-emerald-300 font-semibold"></span>
+                  </div>
+                  <p id="live-transcript" class="text-cream-50 italic font-medium">
+                    "Tap 'Start Voice Order' or click any sample phrase..."
+                  </p>
+                </div>
+
+                <div class="bg-terracotta-500/15 rounded-xl p-3 border border-terracotta-500/30">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[10px] uppercase tracking-wider text-terracotta-300">Petto Mato AI Assistant / 智能回复:</span>
+                    <span id="ai-thinking-indicator" class="hidden text-[10px] text-amber-300 font-semibold animate-pulse">
+                      <i class="fa-solid fa-sparkles mr-1"></i>Thinking...
+                    </span>
+                  </div>
+                  <p id="assistant-reply" class="text-white font-medium leading-relaxed">
+                    Welcome to Petto Mato Pet Essentials Shop in Ipoh Garden South! Tell me what your furkid needs today. 🐾
+                  </p>
+                </div>
+              </div>
+
+              <!-- Quick Voice Action Bar (Undo / Open Basket / Reset) -->
+              <div class="flex items-center justify-between text-[11px] text-cream-200/70 pt-1">
+                <div class="flex items-center gap-2">
+                  <button
+                    id="undo-voice-btn"
+                    onclick="undoLastVoiceAction()"
+                    class="hidden px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300 font-semibold transition cursor-pointer"
+                  >
+                    <i class="fa-solid fa-rotate-left mr-1"></i>Undo Last
+                  </button>
+                  <button
+                    onclick="toggleCartDrawer(true)"
+                    class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-cream-100 font-semibold transition cursor-pointer"
+                  >
+                    <i class="fa-solid fa-bag-shopping mr-1 text-terracotta-400"></i>View Basket
+                  </button>
+                </div>
+                <button onclick="clearVoiceConsole()" class="hover:text-white underline cursor-pointer">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upgraded Boutique Self-Introduction ("About Petto Mato" Brand Story & Store Showcase) -->
+    <section id="about-petto-mato" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-cream-50 to-terracotta-50/60 border border-cream-200 shadow-md p-6 sm:p-8 lg:p-10">
+      <!-- Subtle Decorative Elements -->
+      <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-terracotta-500/5 blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-16 w-72 h-72 rounded-full bg-forest-800/5 blur-2xl pointer-events-none"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left 7 Cols: Warm Boutique Brand Story & 4 Core Pillars -->
+        <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terracotta-100/80 border border-terracotta-200 text-terracotta-700 text-xs font-bold tracking-wide">
+              <i class="fa-solid fa-heart text-terracotta-500"></i>
+              <span data-i18n="aboutBadge">ABOUT US • 认识 Petto Mato 宠物生活馆</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-forest-900 tracking-tight leading-snug" data-i18n="aboutTitle">
+              Wholesome Nutrition & Everyday Love for Ipoh’s Furkids 🐾
+            </h2>
+
+            <p class="text-sm sm:text-base text-forest-800/85 leading-relaxed" data-i18n="aboutDescEn">
+              Located in the heart of <span class="font-semibold text-forest-900">Ipoh Garden South</span>, <span class="font-bold text-terracotta-600">Petto Mato Pet Essentials Shop</span> is your neighborhood pet nutrition & lifestyle boutique. From human-grade <span class="font-semibold text-forest-900">Barf King</span> raw diets and balanced kibbles to single-ingredient freeze-dried treats, dust-free cat litter, and gentle skin care—we handpick everything as if for our own pets.
+            </p>
+
+            <p class="text-xs sm:text-sm text-forest-800/70 leading-relaxed bg-white/80 rounded-2xl p-3.5 border border-cream-200/80" data-i18n="aboutDescZh">
+              扎根于怡保南区（Ipoh Garden South），<strong class="text-forest-900">Petto Mato Pet Essentials Shop</strong> 致力于为每位毛孩家长提供安心、科学的养宠方案。我们专营冷链生骨肉主食（如 <strong class="text-terracotta-600">Barf King</strong>）、天然犬猫粮、纯肉冻干零食、无尘环保猫砂与低敏洗护用品，并结合智能语音点单，让选购更轻松贴心。
+            </p>
+          </div>
+
+          <!-- 4 Highlight Feature Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="p-4 rounded-2xl bg-white/90 border border-cream-200 hover:border-terracotta-300 shadow-2xs transition flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg shrink-0">
+                🥩
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-forest-900" data-i18n="pillar1Title">Specialized Raw BARF</h3>
+                <p class="text-xs text-forest-800/70 mt-0.5" data-i18n="pillar1Desc">Fresh cold-chain Barf King raw patties & species-appropriate meals.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white/90 border border-cream-200 hover:border-terracotta-300 shadow-2xs transition flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shrink-0">
+                🌿
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-forest-900" data-i18n="pillar2Title">Curated Daily Care</h3>
+                <p class="text-xs text-forest-800/70 mt-0.5" data-i18n="pillar2Desc">Natural tofu cat litter, pure meat treats & gentle grooming essentials.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white/90 border border-cream-200 hover:border-terracotta-300 shadow-2xs transition flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg shrink-0">
+                📍
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-forest-900" data-i18n="pillar3Title">Ipoh Garden South Hub</h3>
+                <p class="text-xs text-forest-800/70 mt-0.5" data-i18n="pillar3Desc">Friendly walk-in advice, fast store pickup & same-day Ipoh delivery.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white/90 border border-cream-200 hover:border-terracotta-300 shadow-2xs transition flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center text-lg shrink-0">
+                🎙️
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-forest-900" data-i18n="pillar4Title">Bilingual Voice Ordering</h3>
+                <p class="text-xs text-forest-800/70 mt-0.5" data-i18n="pillar4Desc">Hands-free EN / 中文 voice basket + instant WhatsApp checkout.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Flagship Store Visit Card & Official Online Stores -->
+        <div class="lg:col-span-5 flex flex-col justify-between rounded-3xl bg-forest-900 text-cream-50 p-6 sm:p-7 shadow-xl border border-forest-800 relative overflow-hidden">
+          <i class="fa-solid fa-store absolute -right-5 -top-5 text-8xl text-white/[0.04] pointer-events-none"></i>
+
+          <div class="space-y-5 relative z-10">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-400">Flagship Boutique</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Petto Mato Pet Essentials Shop</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
+                Ipoh, Perak
+              </span>
+            </div>
+
+            <!-- Address Block with Copy & Map Buttons -->
+            <div class="p-4 rounded-2xl bg-white/[0.06] border border-white/10 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-terracotta-300 uppercase tracking-wider flex items-center gap-1.5">
+                  <i class="fa-solid fa-location-dot"></i> Store Address
+                </span>
+                <button
+                  onclick="copyStoreAddress()"
+                  class="text-[11px] px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-cream-100 font-semibold flex items-center gap-1 transition cursor-pointer"
+                >
+                  <i class="fa-regular fa-copy"></i>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <p class="text-sm text-white font-medium leading-relaxed">
+                17, Jalan S.A. Lingam,<br />
+                Ipoh Garden South (Taman Ipoh Selatan),<br />
+                31400 Ipoh, Perak
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=17+Jalan+S.A.+Lingam+Ipoh+Garden+South+31400+Ipoh+Perak"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 transition pt-0.5"
+              >
+                <i class="fa-solid fa-diamond-turn-right"></i>
+                <span>Navigate via Google Maps</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 text-xs sm:text-sm">
+              <a href="https://wa.me/60143030997" target="_blank" rel="noopener" class="flex items-center justify-between p-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/25 transition">
+                <span class="flex items-center gap-2.5 font-bold text-emerald-300">
+                  <i class="fa-brands fa-whatsapp text-base"></i>
+                  <span>+60 14-303 0997</span>
+                </span>
+                <span class="text-[11px] text-emerald-200/80 font-medium">WhatsApp / Call →</span>
+              </a>
+
+              <a href="mailto:pettomatopet@gmail.com" class="flex items-center justify-between p-3 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/10 transition">
+                <span class="flex items-center gap-2.5 font-medium text-cream-100 truncate">
+                  <i class="fa-solid fa-envelope text-terracotta-400"></i>
+                  <span class="truncate">pettomatopet@gmail.com</span>
+                </span>
+                <span class="text-[11px] text-cream-200/60 shrink-0 ml-2">Email →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Official Online Marketplaces (Shopee & Lazada ONLY) -->
+          <div class="pt-5 mt-5 border-t border-white/10 space-y-2.5 relative z-10">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-cream-200/70 block">
+              Official Online Stores • 官方网店
+            </span>
+            <div class="grid grid-cols-2 gap-2.5">
+              <a
+                href="https://shopee.com.my/search?keyword=Petto%20Mato%20Pet%20Store"
+                target="_blank"
+                rel="noopener"
+                class="p-3 rounded-2xl bg-[#EE4D2D] hover:bg-[#d94122] text-white transition flex flex-col justify-between shadow-sm group"
+              >
+                <div class="flex items-center justify-between">
+                  <i class="fa-solid fa-bag-shopping text-base"></i>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75 group-hover:translate-x-0.5 transition"></i>
+                </div>
+                <div class="mt-2">
+                  <div class="text-xs font-extrabold leading-tight">Shopee Store</div>
+                  <div class="text-[10px] text-white/85 truncate">Petto Mato Pet Store</div>
+                </div>
+              </a>
+
+              <a
+                href="https://www.lazada.com.my/catalog/?q=Petto+Mato"
+                target="_blank"
+                rel="noopener"
+                class="p-3 rounded-2xl bg-[#1A23A8] hover:bg-[#232ec7] text-white transition flex flex-col justify-between shadow-sm group"
+              >
+                <div class="flex items-center justify-between">
+                  <i class="fa-solid fa-box-open text-base"></i>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75 group-hover:translate-x-0.5 transition"></i>
+                </div>
+                <div class="mt-2">
+                  <div class="text-xs font-extrabold leading-tight">Lazada Flagship</div>
+                  <div class="text-[10px] text-white/85 truncate">Petto Mato Malaysia</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Search Input -->
+    <div class="md:hidden relative">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-forest-800/40 text-sm"></i>
+      <input
+        id="mobile-search-input"
+        type="text"
+        placeholder="Search Barf King, kibble, cat litter..."
+        oninput="document.getElementById('search-input').value = this.value; filterProducts();"
+        class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500/40"
+      />
+    </div>
+
+    <!-- Category Filter Bar & Featured Barf King Callout -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-forest-900" data-i18n="catalogHeading">Pet Essentials Catalog</h2>
+          <p class="text-xs sm:text-sm text-forest-800/70" data-i18n="catalogSub">Fresh raw diets (Barf King), nutritious kibbles, treats, litter & care products</p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="selectCategory('all')" data-cat="all" class="cat-btn active px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-forest-900 text-white shadow-sm whitespace-nowrap transition">
+            All Items (14)
+          </button>
+          <button onclick="selectCategory('raw')" data-cat="raw" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white border border-cream-200 text-forest-900 hover:border-terracotta-500 whitespace-nowrap transition">
+            🥩 Raw Diets (Barf King)
+          </button>
+          <button onclick="selectCategory('food')" data-cat="food" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white border border-cream-200 text-forest-900 hover:border-terracotta-500 whitespace-nowrap transition">
+            🍲 Dog & Cat Food
+          </button>
+          <button onclick="selectCategory('treats')" data-cat="treats" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white border border-cream-200 text-forest-900 hover:border-terracotta-500 whitespace-nowrap transition">
+            🦴 Treats
+          </button>
+          <button onclick="selectCategory('litter')" data-cat="litter" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white border border-cream-200 text-forest-900 hover:border-terracotta-500 whitespace-nowrap transition">
+            🌿 Cat Litter
+          </button>
+          <button onclick="selectCategory('grooming')" data-cat="grooming" class="cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white border border-cream-200 text-forest-900 hover:border-terracotta-500 whitespace-nowrap transition">
+            🛁 Grooming & Care
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-forest-900 text-cream-200/80 mt-12 border-t border-forest-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-terracotta-500 text-white flex items-center justify-center">
+          <i class="fa-solid fa-paw"></i>
+        </div>
+        <div>
+          <span class="font-bold text-white block">Petto Mato Pet Essentials Shop</span>
+          <span>17, Jalan S.A. Lingam, Ipoh Garden South, 31400 Ipoh, Perak</span>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="tel:+60143030997" class="hover:text-white transition">+60 14-303 0997</a>
+        <span>•</span>
+        <a href="mailto:pettomatopet@gmail.com" class="hover:text-white transition">pettomatopet@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Voice Quick-Action Button -->
+  <button
+    onclick="toggleVoiceRecognition()"
+    aria-label="Activate Voice Order"
+    class="fixed bottom-5 right-5 z-30 sm:hidden w-14 h-14 rounded-full bg-terracotta-500 text-white shadow-xl shadow-terracotta-500/40 flex items-center justify-center text-xl active:scale-95 transition"
+  >
+    <i class="fa-solid fa-microphone"></i>
+  </button>
+
+  <!-- Slide-Over Shopping Cart & WhatsApp Checkout Drawer -->
+  <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream-50 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="p-5 bg-white border-b border-cream-200 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center">
+          <i class="fa-solid fa-basket-shopping"></i>
+        </div>
+        <div>
+          <h3 class="font-extrabold text-base text-forest-900">Your Pet Basket</h3>
+          <p class="text-xs text-forest-800/60">Petto Mato Ipoh Garden South</p>
+        </div>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-xl bg-cream-100 hover:bg-cream-200 text-forest-900 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Fulfillment Method & Checkout Summary -->
+    <div class="p-5 bg-white border-t border-cream-200 space-y-4">
+      <!-- Pickup vs Local Delivery Selector -->
+      <div class="space-y-1.5">
+        <label class="text-xs font-bold text-forest-800 uppercase tracking-wider">Fulfillment Method</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            id="fulfill-pickup"
+            onclick="setFulfillment('pickup')"
+            class="p-2.5 rounded-xl border-2 border-terracotta-500 bg-terracotta-50 text-left transition"
+          >
+            <div class="text-xs font-bold text-forest-900">🏪 Store Pickup</div>
+            <div class="text-[10px] text-forest-800/70">Ipoh Garden South</div>
+          </button>
+          <button
+            id="fulfill-delivery"
+            onclick="setFulfillment('delivery')"
+            class="p-2.5 rounded-xl border border-cream-200 bg-cream-50 text-left hover:border-terracotta-300 transition"
+          >
+            <div class="text-xs font-bold text-forest-900">🚚 Ipoh Delivery</div>
+            <div class="text-[10px] text-forest-800/70">Same-day dispatch</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Customer Note -->
+      <div>
+        <input
+          id="order-note"
+          type="text"
+          placeholder="Add note (e.g. pickup time, pet breed/age)..."
+          class="w-full px-3.5 py-2 rounded-xl bg-cream-50 border border-cream-200 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-500/40"
+        />
+      </div>
+
+      <!-- Subtotal Summary -->
+      <div class="flex items-center justify-between pt-1">
+        <span class="text-xs font-semibold text-forest-800/70">
+          Estimated Total (<span id="cart-total-items">0 items</span>)
+        </span>
+        <span id="cart-total-price" class="text-xl font-extrabold text-forest-900">RM 0.00</span>
+      </div>
+
+      <!-- Primary WhatsApp Checkout & Secondary Store Actions -->
+      <div class="space-y-2">
+        <button
+          onclick="openCheckoutPage()"
+          class="w-full py-3.5 px-4 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm shadow-lg shadow-terracotta-500/25 flex items-center justify-center gap-2 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-credit-card text-base"></i>
+          <span>Proceed to Checkout • 去付钱结账</span>
+        </button>
+
+        <button
+          onclick="checkoutViaWhatsApp()"
+          class="w-full py-3 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-500/20 flex items-center justify-center gap-2 transition cursor-pointer"
+        >
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>Quick Send via WhatsApp</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            onclick="copyOrderSummary()"
+            class="py-2.5 px-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-forest-900 font-semibold text-xs flex items-center justify-center gap-1.5 transition"
+          >
+            <i class="fa-regular fa-copy"></i>
+            <span>Copy Order Slip</span>
+          </button>
+          <a
+            href="https://shopee.com.my/search?keyword=Petto%20Mato%20Pet%20Store"
+            target="_blank"
+            rel="noopener"
+            class="py-2.5 px-3 rounded-xl bg-[#EE4D2D]/10 hover:bg-[#EE4D2D]/20 text-[#EE4D2D] font-semibold text-xs flex items-center justify-center gap-1.5 transition"
+          >
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span>Visit Shopee Store</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Dedicated Full Checkout & Payment Page Modal -->
+  <div id="checkout-page-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-forest-900/75 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center">
+    <div class="relative w-full max-w-3xl rounded-3xl bg-cream-50 border border-cream-200 shadow-2xl overflow-hidden my-auto">
+      <!-- Checkout Top Header -->
+      <div class="bg-forest-900 text-white px-6 py-5 flex items-center justify-between border-b border-forest-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-terracotta-500 text-white flex items-center justify-center text-lg shadow-md">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base sm:text-lg tracking-tight">Checkout & Payment • 结账付款中心</h3>
+            <p class="text-xs text-cream-200/75">Petto Mato Pet Essentials Shop • Ipoh Garden South</p>
+          </div>
+        </div>
+        <button onclick="closeCheckoutPage()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Checkout Content Grid -->
+      <div class="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 max-h-[82vh] overflow-y-auto">
+        <!-- Left 7 Cols: Customer Details & Payment Method -->
+        <div class="md:col-span-7 space-y-5">
+          <!-- Step 1: Customer Info -->
+          <div class="p-4 rounded-2xl bg-white border border-cream-200 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-forest-800 flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-terracotta-500 text-white text-[10px] flex items-center justify-center">1</span>
+              <span>Customer & Delivery Info • 联络与取货资料</span>
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-forest-800/70 mb-1">Your Name / 姓名</label>
+                <input id="checkout-name" type="text" placeholder="e.g. Alex Tan" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500/40" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-forest-800/70 mb-1">Phone / WhatsApp 电话</label>
+                <input id="checkout-phone" type="tel" placeholder="e.g. 012-345 6789" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500/40" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-forest-800/70 mb-1">Delivery Address (If Ipoh Delivery) / 配送地址</label>
+              <input id="checkout-address" type="text" placeholder="Leave blank for Store Pickup at Ipoh Garden South" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500/40" />
+            </div>
+          </div>
+
+          <!-- Step 2: Payment Method Selector -->
+          <div class="p-4 rounded-2xl bg-white border border-cream-200 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-forest-800 flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-terracotta-500 text-white text-[10px] flex items-center justify-center">2</span>
+              <span>Select Payment Method • 选择付款方式</span>
+            </h4>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" onclick="selectPaymentMethod('duitnow')" id="pay-opt-duitnow" class="pay-opt-btn p-3 rounded-xl border-2 border-terracotta-500 bg-terracotta-50 text-left transition cursor-pointer">
+                <div class="text-base mb-1">📱</div>
+                <div class="text-xs font-extrabold text-forest-900">DuitNow QR</div>
+                <div class="text-[10px] text-forest-800/70">E-Wallet / Bank QR</div>
+              </button>
+
+              <button type="button" onclick="selectPaymentMethod('fpx')" id="pay-opt-fpx" class="pay-opt-btn p-3 rounded-xl border border-cream-200 bg-cream-50 hover:border-terracotta-300 text-left transition cursor-pointer">
+                <div class="text-base mb-1">🏦</div>
+                <div class="text-xs font-extrabold text-forest-900">Online Transfer</div>
+                <div class="text-[10px] text-forest-800/70">Maybank / CIMB / PBB</div>
+              </button>
+
+              <button type="button" onclick="selectPaymentMethod('cash')" id="pay-opt-cash" class="pay-opt-btn p-3 rounded-xl border border-cream-200 bg-cream-50 hover:border-terracotta-300 text-left transition cursor-pointer">
+                <div class="text-base mb-1">💵</div>
+                <div class="text-xs font-extrabold text-forest-900">Pay at Store</div>
+                <div class="text-[10px] text-forest-800/70">Cash / Card on Pickup</div>
+              </button>
+            </div>
+
+            <!-- Dynamic Payment Instructions Panel -->
+            <div id="payment-instruction-box" class="p-3.5 rounded-xl bg-cream-100/80 border border-cream-200 text-xs text-forest-900 space-y-1.5">
+              <div class="font-bold text-terracotta-700 flex items-center gap-1.5">
+                <i class="fa-solid fa-qrcode"></i>
+                <span>DuitNow QR Instant Payment</span>
+              </div>
+              <p class="text-forest-800/80 leading-relaxed">
+                Confirm your order below to generate your order slip & receive Petto Mato’s official DuitNow QR via WhatsApp (<strong>+60 14-303 0997</strong>).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Order Receipt Summary & Final Pay Button -->
+        <div class="md:col-span-5 flex flex-col justify-between rounded-2xl bg-white border border-cream-200 p-5 space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b border-cream-200 pb-2.5">
+              <h4 class="font-extrabold text-sm text-forest-900">Order Receipt • 订单明细</h4>
+              <span id="checkout-fulfill-badge" class="px-2 py-0.5 rounded-full bg-terracotta-100 text-terracotta-700 text-[10px] font-bold">Store Pickup</span>
+            </div>
+
+            <div id="checkout-items-list" class="space-y-2.5 max-h-52 overflow-y-auto pr-1 text-xs">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="space-y-3 border-t border-cream-200 pt-3">
+            <div class="flex items-center justify-between text-xs text-forest-800/70">
+              <span>Subtotal</span>
+              <span id="checkout-subtotal" class="font-bold text-forest-900">RM 0.00</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-forest-800/70">
+              <span>Delivery Fee</span>
+              <span id="checkout-delivery-fee" class="font-bold text-emerald-700">FREE (Pickup)</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-dashed border-cream-200">
+              <span class="font-extrabold text-sm text-forest-900">Total Payable</span>
+              <span id="checkout-grand-total" class="text-xl font-extrabold text-terracotta-600">RM 0.00</span>
+            </div>
+
+            <button
+              onclick="confirmAndPayOrder()"
+              class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-terracotta-500 to-amber-600 hover:from-terracotta-600 hover:to-amber-700 text-white font-extrabold text-sm shadow-lg shadow-terracotta-500/30 flex items-center justify-center gap-2 transition cursor-pointer"
+            >
+              <i class="fa-solid fa-check-circle"></i>
+              <span>Confirm & Pay Now • 确认付款</span>
+            </button>
+
+            <button
+              onclick="closeCheckoutPage()"
+              class="w-full py-2 text-xs font-semibold text-forest-800/60 hover:text-forest-900 transition cursor-pointer"
+            >
+              ← Continue Shopping / 继续选购
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic & Smart Voice NLP Engine -->
+  <script>
+    /**
+     * 1. PRODUCT CATALOG DATA
+     * Tailored for Petto Mato Pet Essentials Shop (Ipoh, Perak)
+     * Includes bilingual keywords for accurate English & Mandarin speech recognition matching.
+     */
+    const PRODUCTS = [
+      {
+        id: 'barf-chicken',
+        category: 'raw',
+        nameEn: 'Barf King Chicken & Organ Raw Patties (1kg)',
+        nameZh: 'Barf King 鸡肉内脏生骨肉饼 1kg',
+        price: 28.00,
+        badge: 'Best Seller • Frozen',
+        icon: '🥩',
+        bgGradient: 'from-rose-100 to-orange-100',
+        descEn: 'Complete & balanced human-grade raw chicken, bone & organ patties for dogs & cats.',
+        descZh: '完整均衡人食级鸡肉与内脏生骨肉饼，适合犬猫。',
+        keywords: ['barf king', 'barf', 'chicken', 'raw', 'patty', 'patties', '鸡肉', '生骨肉', '巴夫']
+      },
+      {
+        id: 'barf-duck',
+        category: 'raw',
+        nameEn: 'Barf King Duck & Vegetable Raw Meal (1kg)',
+        nameZh: 'Barf King 鸭肉蔬果生骨肉餐 1kg',
+        price: 34.00,
+        badge: 'Cooling Formula',
+        icon: '🦆',
+        bgGradient: 'from-amber-100 to-orange-100',
+        descEn: 'Hypoallergenic single-protein duck raw meal ideal for sensitive stomachs and tear stains.',
+        descZh: '低敏单一鸭肉蛋白生骨肉，清热降火改善泪痕。',
+        keywords: ['barf king duck', 'duck', 'raw duck', '鸭肉', '鸭']
+      },
+      {
+        id: 'barf-lamb',
+        category: 'raw',
+        nameEn: 'Barf King Lamb & Green Tripe (1kg)',
+        nameZh: 'Barf King 羊肉青草胃生骨肉 1kg',
+        price: 38.00,
+        badge: 'Probiotic Rich',
+        icon: '🐑',
+        bgGradient: 'from-red-100 to-amber-100',
+        descEn: 'Nutrient-dense pasture-raised lamb blended with unbleached green tripe for gut health.',
+        descZh: '草饲羊肉搭配天然青草胃，富含益生菌呵护肠胃。',
+        keywords: ['barf king lamb', 'lamb', 'tripe', '羊肉', '羊']
+      },
+      {
+        id: 'dog-salmon-kibble',
+        category: 'food',
+        nameEn: 'Holistic Salmon & Rice Dog Kibble (2kg)',
+        nameZh: '全天然三文鱼糙米狗粮 2kg',
+        price: 68.00,
+        badge: 'Omega 3 & 6',
+        icon: '🐕',
+        bgGradient: 'from-orange-100 to-amber-50',
+        descEn: 'Rich in wild salmon oil for shiny coat and healthy skin. No artificial preservatives.',
+        descZh: '富含深海三文鱼油，美毛护肤，无人工防腐剂。',
+        keywords: ['dog food', 'dog kibble', 'salmon kibble', 'kibble', '狗粮', '犬粮', '三文鱼狗粮']
+      },
+      {
+        id: 'cat-indoor-formula',
+        category: 'food',
+        nameEn: 'Grain-Free Indoor Cat Formula (1.5kg)',
+        nameZh: '无谷室内成猫粮 1.5kg',
+        price: 54.00,
+        badge: 'Hairball Control',
+        icon: '🐈',
+        bgGradient: 'from-yellow-100 to-amber-100',
+        descEn: 'High-protein chicken & herring recipe formulated for indoor cats with natural fiber.',
+        descZh: '高蛋白鸡肉鲱鱼无谷配方，天然纤维帮助排毛球。',
+        keywords: ['cat food', 'indoor cat', 'cat kibble', 'grain free', '猫粮', '室内猫粮']
+      },
+      {
+        id: 'kitten-mousse',
+        category: 'food',
+        nameEn: 'Kitten Growth Velvet Mousse (6 Cans)',
+        nameZh: '幼猫营养慕斯主食罐 6罐装',
+        price: 32.00,
+        badge: 'Kitten Care',
+        icon: '🥫',
+        bgGradient: 'from-amber-100 to-yellow-50',
+        descEn: 'Silky smooth goat milk & chicken mousse for weaning kittens and nursing mothers.',
+        descZh: '羊奶鸡肉丝滑慕斯罐头，专为离乳期幼猫及孕猫设计。',
+        keywords: ['kitten', 'mousse', 'wet food', 'can', '罐头', '幼猫', '慕斯']
+      },
+      {
+        id: 'freeze-dried-salmon',
+        category: 'treats',
+        nameEn: 'Freeze-Dried Salmon Cubes (100g)',
+        nameZh: '纯肉冻干三文鱼粒 100g',
+        price: 22.00,
+        badge: '100% Pure Meat',
+        icon: '🍣',
+        bgGradient: 'from-rose-100 to-pink-50',
+        descEn: 'Single-ingredient Norwegian salmon cubes freeze-dried to lock in nutrients. For dogs & cats.',
+        descZh: '100%纯挪威三文鱼切块冻干，犬猫通用高适口性零食。',
+        keywords: ['freeze dried', 'salmon cubes', 'salmon treat', 'treats', '冻干', '三文鱼冻干', '零食']
+      },
+      {
+        id: 'dental-chews',
+        category: 'treats',
+        nameEn: 'Chlorophyll Dental Chew Sticks (Pack)',
+        nameZh: '叶绿素洁齿磨牙棒 家庭装',
+        price: 18.50,
+        badge: 'Fresh Breath',
+        icon: '🦴',
+        bgGradient: 'from-emerald-100 to-teal-50',
+        descEn: 'Flexible textured dental chews that reduce tartar buildup and freshen doggy breath.',
+        descZh: '柔韧多角度洁齿棒，有效减少牙结石并清新口气。',
+        keywords: ['dental', 'chew', 'sticks', 'bone', '磨牙棒', '洁齿棒']
+      },
+      {
+        id: 'tuna-lick-treats',
+        category: 'treats',
+        nameEn: 'Creamy Tuna Cat Lick Treats (4-Pack)',
+        nameZh: '吞拿鱼猫咪营养肉泥 4条装',
+        price: 12.00,
+        badge: 'Hydration Boost',
+        icon: '🐟',
+        bgGradient: 'from-sky-100 to-blue-50',
+        descEn: 'Irresistible creamy puree with taurine & vitamin E. Great for bonding or pill hiding.',
+        descZh: '添加牛磺酸与维生素E，补水神器，猫咪最爱猫条。',
+        keywords: ['tuna', 'lick', 'cat treat', 'puree', '猫条', '肉泥', '吞拿鱼']
+      },
+      {
+        id: 'tofu-litter-greentea',
+        category: 'litter',
+        nameEn: 'Natural Tofu Cat Litter Green Tea (6L)',
+        nameZh: '天然绿茶豆腐猫砂 6L',
+        price: 24.00,
+        badge: 'Flushable • Dust-Free',
+        icon: '🍵',
+        bgGradient: 'from-emerald-100 to-lime-50',
+        descEn: '99.9% dust-free plant fiber tofu litter with fast clumping and fresh green tea odor lock.',
+        descZh: '99.9%无尘植物豆腐砂，秒速结团，可直接冲入马桶。',
+        keywords: ['tofu', 'green tea', 'cat litter', 'litter', '豆腐猫砂', '绿茶猫砂', '猫砂']
+      },
+      {
+        id: 'bentonite-litter',
+        category: 'litter',
+        nameEn: 'Activated Carbon Bentonite Litter (10L)',
+        nameZh: '活性炭强效除臭膨润土猫砂 10L',
+        price: 29.00,
+        badge: 'Heavy Duty Odor Lock',
+        icon: '🪨',
+        bgGradient: 'from-slate-200 to-stone-100',
+        descEn: 'Hard-clumping natural clay enriched with activated charcoal for multi-cat households.',
+        descZh: '添加高吸附活性炭颗粒，超强结团除臭，适合多猫家庭。',
+        keywords: ['bentonite', 'carbon', 'clay litter', '膨润土', '活性炭猫砂']
+      },
+      {
+        id: 'oatmeal-shampoo',
+        category: 'grooming',
+        nameEn: 'Oatmeal Soothing Pet Shampoo (500ml)',
+        nameZh: '燕麦舒缓低敏宠物沐浴露 500ml',
+        price: 35.00,
+        badge: 'Sensitive Skin',
+        icon: '🧴',
+        bgGradient: 'from-amber-100 to-orange-50',
+        descEn: 'Colloidal oatmeal & aloe vera formula that relieves itchy, dry skin without harsh sulfates.',
+        descZh: '天然胶体燕麦与芦荟配方，温和止痒修护敏感肌。',
+        keywords: ['shampoo', 'oatmeal', 'bath', 'wash', 'sensitive skin', '沐浴露', '香波', '洗澡', '皮肤']
+      },
+      {
+        id: 'paw-ear-wipes',
+        category: 'grooming',
+        nameEn: 'Gentle Paw & Ear Cleansing Wipes (80 pcs)',
+        nameZh: '温和宠物洁耳擦脚湿巾 80片',
+        price: 15.00,
+        badge: 'Alcohol-Free',
+        icon: '🧻',
+        bgGradient: 'from-cyan-100 to-sky-50',
+        descEn: 'Hypoallergenic chamomile wipes for daily post-walk paw cleaning and ear hygiene.',
+        descZh: '洋甘菊无酒精配方，遛狗回家擦脚及日常耳道清洁必备。',
+        keywords: ['wipes', 'paw', 'ear', 'clean', '湿巾', '擦脚', '洁耳']
+      },
+      {
+        id: 'slicker-brush',
+        category: 'grooming',
+        nameEn: 'Self-Cleaning Deshedding Slicker Brush',
+        nameZh: '一键退毛宠物针梳',
+        price: 26.00,
+        badge: 'Easy Grooming',
+        icon: '🪮',
+        bgGradient: 'from-purple-100 to-pink-50',
+        descEn: 'Gentle massaging pins remove loose undercoat hair with one-click release button.',
+        descZh: '圆头按摩钢针不伤皮肤，一键轻松推出浮毛。',
+        keywords: ['brush', 'comb', 'deshedding', 'grooming', '梳子', '针梳', '退毛']
+      }
+    ];
+
+    /**
+     * 2. STATE MANAGEMENT
+     */
+    let cart = []; // Array of { productId, qty }
+    let currentCategory = 'all';
+    let uiLang = 'en'; // 'en' or 'zh'
+    let recognitionLang = 'en-MY'; // 'en-MY', 'zh-CN', or 'yue-Hant-HK'
+    let ttsEnabled = true;
+    let continuousMode = false;
+    let isListening = false;
+    let recognition = null;
+    let audioContext = null;
+    let micStream = null;
+    let volumeAnimFrame = null;
+    let lastCartSnapshot = null;
+    let fulfillmentMethod = 'pickup';
+    let selectedPaymentMethod = 'duitnow';
+
+    /**
+     * 3. BILINGUAL UI DICTIONARY (ENGLISH / MANDARIN)
+     */
+    const I18N = {
+      en: {
+        alsoAvailable: 'Also on:',
+        voiceOrderBtn: 'Voice Order',
+        cartBtn: 'Basket',
+        aiBadge: 'AI Smart Voice Ordering • 智能语音点单助手',
+        heroTitle: 'Order Pet Essentials Hands-Free by Voice!',
+        heroSubtitle: 'Speak naturally in English, Mandarin, or Cantonese (e.g., “Add two Barf King chicken patties and one tofu cat litter” or “我要两包Barf King和绿茶猫砂”).',
+        fallbackLabel: 'No mic or noisy room? Type or tap a sample voice command below:',
+        sendCmdBtn: 'Run',
+        aboutBadge: 'ABOUT US • 认识 Petto Mato 宠物生活馆',
+        aboutTitle: 'Wholesome Nutrition & Everyday Love for Ipoh’s Furkids 🐾',
+        aboutDescEn: 'Located in the heart of Ipoh Garden South, Petto Mato Pet Essentials Shop is your neighborhood pet nutrition & lifestyle boutique. From human-grade Barf King raw diets and balanced kibbles to single-ingredient freeze-dried treats, dust-free cat litter, and gentle skin care—we handpick everything as if for our own pets.',
+        aboutDescZh: '扎根于怡保南区（Ipoh Garden South），Petto Mato Pet Essentials Shop 致力于为每位毛孩家长提供安心、科学的养宠方案。我们专营冷链生骨肉主食（如 Barf King）、天然犬猫粮、纯肉冻干零食、无尘环保猫砂与低敏洗护用品，并结合智能语音点单，让选购更轻松贴心。',
+        pillar1Title: 'Specialized Raw BARF',
+        pillar1Desc: 'Fresh cold-chain Barf King raw patties & species-appropriate meals.',
+        pillar2Title: 'Curated Daily Care',
+        pillar2Desc: 'Natural tofu cat litter, pure meat treats & gentle grooming essentials.',
+        pillar3Title: 'Ipoh Garden South Hub',
+        pillar3Desc: 'Friendly walk-in advice, fast store pickup & same-day Ipoh delivery.',
+        pillar4Title: 'Trilingual Voice Ordering',
+        pillar4Desc: 'Hands-free EN / 中文 / 广东话 voice basket + instant WhatsApp checkout.',
+        catalogHeading: 'Pet Essentials Catalog',
+        catalogSub: 'Fresh raw diets (Barf King), nutritious kibbles, treats, litter & care products'
+      },
+      zh: {
+        alsoAvailable: '官方网店：',
+        voiceOrderBtn: '语音点单',
+        cartBtn: '购物篮',
+        aiBadge: 'AI 智能语音点单助手 • 支持中英粤三语',
+        heroTitle: '动口不动手，智能语音轻松选购宠物用品！',
+        heroSubtitle: '支持中文、英语及广东话自然点单（例如：“我要两包Barf King鸡肉生骨肉和一袋绿茶豆腐猫砂” 或 “狗狗皮肤痒，推荐并加购一瓶”）。',
+        fallbackLabel: '不方便开麦克风？可直接输入文字或点击下方快捷语音指令体验：',
+        sendCmdBtn: '执行',
+        aboutBadge: '关于我们 • Petto Mato 宠物生活馆',
+        aboutTitle: '为怡保毛孩甄选健康营养与日常贴心呵护 🐾',
+        aboutDescEn: '位于怡保南区（Ipoh Garden South）核心地段，Petto Mato Pet Essentials Shop 专注于人食级 Barf King 生骨肉主食、天然犬猫粮、纯肉冻干零食、无尘豆腐猫砂与低敏洗护用品。',
+        aboutDescZh: '扎根于怡保南区（Ipoh Garden South），Petto Mato Pet Essentials Shop 致力于为每位毛孩家长提供安心、科学的养宠方案。我们专营冷链生骨肉主食（如 Barf King）、天然犬猫粮、纯肉冻干零食、无尘环保猫砂与低敏洗护用品，并结合智能语音点单，让选购更轻松贴心。',
+        pillar1Title: '专业冷链生骨肉 BARF',
+        pillar1Desc: '新鲜冷链 Barf King 生骨肉饼，还原犬猫天然饮食结构。',
+        pillar2Title: '严选日常洗护与猫砂',
+        pillar2Desc: '无尘植物豆腐砂、100%纯肉冻干与温和低敏洗护用品。',
+        pillar3Title: '怡保南区实体旗舰店',
+        pillar3Desc: '专业营养咨询、到店自提及怡保本地当日快捷配送。',
+        pillar4Title: '三语 AI 智能语音点单',
+        pillar4Desc: '支持中/英/粤语自动加购与一键发送 WhatsApp 订单。',
+        catalogHeading: '精选宠物用品目录',
+        catalogSub: '涵盖生骨肉主食（Barf King）、天然犬猫粮、零食、猫砂及洗护用品'
+      }
+    };
+
+    function toggleUILanguage() {
+      uiLang = uiLang === 'en' ? 'zh' : 'en';
+      document.getElementById('ui-lang-label').textContent = uiLang === 'en' ? 'EN / 中文' : '中文 / EN';
+      const dict = I18N[uiLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderProducts();
+    }
+
+    function scrollToVoicePanel() {
+      const el = document.getElementById('voice-assistant-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /**
+     * 4. CATALOG FILTERING & PRODUCT GRID RENDERING
+     */
+    function selectCategory(category) {
+      currentCategory = category;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-cat') === category;
+        btn.className = isActive
+          ? 'cat-btn active px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-forest-900 text-white shadow-sm whitespace-nowrap transition'
+          : 'cat-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white border border-cream-200 text-forest-900 hover:border-terracotta-500 whitespace-nowrap transition';
+      });
+      renderProducts();
+    }
+
+    function filterProducts() {
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      if (!grid) return;
+
+      const searchInput = document.getElementById('search-input');
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchesCategory = currentCategory === 'all' || p.category === currentCategory;
+        if (!matchesCategory) return false;
+        if (!query) return true;
+        return (
+          p.nameEn.toLowerCase().includes(query) ||
+          p.nameZh.toLowerCase().includes(query) ||
+          p.descEn.toLowerCase().includes(query) ||
+          p.descZh.toLowerCase().includes(query) ||
+          p.keywords.some(kw => kw.toLowerCase().includes(query))
+        );
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 px-4 text-center rounded-3xl bg-white border border-cream-200">
+            <div class="text-4xl mb-2">🔍</div>
+            <h3 class="font-bold text-forest-900 text-base">${uiLang === 'zh' ? '未找到匹配的宠物用品' : 'No matching pet essentials found'}</h3>
+            <p class="text-xs text-forest-800/60 mt-1">${uiLang === 'zh' ? '请尝试更换关键词或查看全部商品。' : 'Try clearing your search filter or switching categories.'}</p>
+            <button onclick="document.getElementById('search-input').value=''; selectCategory('all');" class="mt-4 px-4 py-2 rounded-xl bg-terracotta-500 text-white text-xs font-bold hover:bg-terracotta-600 transition">
+              ${uiLang === 'zh' ? '显示全部商品' : 'Show All Items'}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const inCart = cart.find(c => c.productId === p.id);
+        const qtyInCart = inCart ? inCart.qty : 0;
+        const primaryName = uiLang === 'zh' ? p.nameZh : p.nameEn;
+        const secondaryName = uiLang === 'zh' ? p.nameEn : p.nameZh;
+        const description = uiLang === 'zh' ? p.descZh : p.descEn;
+
+        return `
+          <article class="group rounded-3xl bg-white border border-cream-200 hover:border-terracotta-300 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden">
+            <div>
+              <!-- Product Visual Header -->
+              <div class="relative h-36 bg-gradient-to-br ${p.bgGradient} flex items-center justify-center p-4">
+                <span class="text-5xl group-hover:scale-110 transition-transform duration-300 select-none">${p.icon}</span>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[10px] font-bold text-forest-900 shadow-2xs">
+                  ${p.badge}
+                </span>
+                ${qtyInCart > 0 ? `
+                  <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-terracotta-500 text-white text-[10px] font-extrabold shadow-sm">
+                    ${qtyInCart} in basket
+                  </span>
+                ` : ''}
+              </div>
+
+              <!-- Product Details -->
+              <div class="p-4 space-y-1.5">
+                <h3 class="font-extrabold text-sm sm:text-base text-forest-900 leading-snug line-clamp-2">${primaryName}</h3>
+                <p class="text-[11px] font-medium text-forest-800/60 line-clamp-1">${secondaryName}</p>
+                <p class="text-xs text-forest-800/75 leading-relaxed pt-1 line-clamp-2">${description}</p>
+              </div>
+            </div>
+
+            <!-- Price & Add Action -->
+            <div class="px-4 pb-4 pt-2 flex items-center justify-between gap-2 border-t border-cream-100 mt-2">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-forest-800/50 block font-semibold">Price</span>
+                <span class="text-base sm:text-lg font-extrabold text-forest-900">RM ${p.price.toFixed(2)}</span>
+              </div>
+
+              ${qtyInCart > 0 ? `
+                <div class="flex items-center gap-1.5 bg-terracotta-50 border border-terracotta-200 rounded-xl p-1">
+                  <button onclick="updateCartQty('${p.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-forest-900 hover:bg-terracotta-500 hover:text-white text-xs font-extrabold flex items-center justify-center transition cursor-pointer">-</button>
+                  <span class="text-xs font-extrabold text-terracotta-700 px-2">${qtyInCart}</span>
+                  <button onclick="updateCartQty('${p.id}', 1)" class="w-7 h-7 rounded-lg bg-terracotta-500 text-white hover:bg-terracotta-600 text-xs font-extrabold flex items-center justify-center transition cursor-pointer">+</button>
+                </div>
+              ` : `
+                <button
+                  onclick="addToCart('${p.id}', 1)"
+                  class="px-3.5 py-2.5 rounded-xl bg-forest-900 hover:bg-terracotta-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition cursor-pointer"
+                >
+                  <i class="fa-solid fa-plus text-[10px]"></i>
+                  <span>${uiLang === 'zh' ? '加入' : 'Add'}</span>
+                </button>
+              `}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 6. WEB SPEECH API, REAL-TIME AUDIO METER & GEMINI AI VOICE ENGINE
+     */
+    function initSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        document.getElementById('voice-status-text').textContent = 'Browser Mic Unavailable • Use Text/Sample Commands';
+        document.getElementById('voice-status-text').className = 'text-[11px] text-amber-400 font-medium';
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 3;
+      recognition.lang = recognitionLang;
+
+      recognition.onstart = () => {
+        isListening = true;
+        updateMicVisualState(true);
+        startAudioLevelMeter();
+      };
+
+      recognition.onresult = (event) => {
+        let interimTranscript = '';
+        let finalTranscript = '';
+        let confidence = null;
+
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+            confidence = event.results[i][0].confidence;
+          } else {
+            interimTranscript += event.results[i][0].transcript;
+          }
+        }
+
+        const displayTranscript = finalTranscript || interimTranscript;
+        document.getElementById('live-transcript').textContent = `"${displayTranscript}"`;
+
+        const confBadge = document.getElementById('voice-confidence-badge');
+        if (confidence && confidence > 0) {
+          confBadge.textContent = `${Math.round(confidence * 100)}% Match`;
+          confBadge.classList.remove('hidden');
+        } else {
+          confBadge.classList.add('hidden');
+        }
+
+        if (finalTranscript) {
+          handleVoiceIntent(finalTranscript);
+        }
+      };
+
+      recognition.onerror = (event) => {
+        isListening = false;
+        stopAudioLevelMeter();
+        updateMicVisualState(false);
+        if (event.error === 'aborted') return;
+        const msg = event.error === 'not-allowed'
+          ? 'Microphone permission blocked. Please use the sample command pills or text box!'
+          : event.error === 'no-speech'
+            ? 'No speech detected. Tap the mic and speak closer!'
+            : `Voice notice (${event.error}). Try again or tap a sample command.`;
+        document.getElementById('voice-status-text').textContent = msg;
+        document.getElementById('voice-status-text').className = 'text-[11px] text-amber-400 font-medium';
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        stopAudioLevelMeter();
+        updateMicVisualState(false);
+
+        // If continuous mode is enabled and TTS isn't actively speaking, restart listening automatically
+        if (continuousMode && (!window.speechSynthesis || !window.speechSynthesis.speaking)) {
+          setTimeout(() => {
+            if (continuousMode && !isListening) {
+              try {
+                recognition.lang = recognitionLang;
+                recognition.start();
+              } catch (e) {}
+            }
+          }, 450);
+        }
+      };
+    }
+
+    async function startAudioLevelMeter() {
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioContext.createMediaStreamSource(micStream);
+        const analyser = audioContext.createAnalyser();
+        analyser.fftSize = 64;
+        source.connect(analyser);
+
+        const dataArray = new Uint8Array(analyser.frequencyBinCount);
+        const bars = document.querySelectorAll('#voice-waveform .wave-bar');
+
+        function renderMeter() {
+          if (!isListening) return;
+          analyser.getByteFrequencyData(dataArray);
+          bars.forEach((bar, idx) => {
+            const val = dataArray[idx * 2 + 1] || 20;
+            const height = Math.max(6, Math.min(28, (val / 255) * 32));
+            bar.style.animation = 'none';
+            bar.style.height = `${height}px`;
+          });
+          volumeAnimFrame = requestAnimationFrame(renderMeter);
+        }
+        renderMeter();
+      } catch (e) {
+        // Fallback to CSS wave animation if getUserMedia is restricted
+      }
+    }
+
+    function stopAudioLevelMeter() {
+      if (volumeAnimFrame) {
+        cancelAnimationFrame(volumeAnimFrame);
+        volumeAnimFrame = null;
+      }
+      if (micStream) {
+        micStream.getTracks().forEach(t => t.stop());
+        micStream = null;
+      }
+      if (audioContext && audioContext.state !== 'closed') {
+        audioContext.close().catch(() => {});
+        audioContext = null;
+      }
+      document.querySelectorAll('#voice-waveform .wave-bar').forEach(bar => {
+        bar.style.animation = '';
+        bar.style.height = '';
+      });
+    }
+
+    function setRecognitionLang(lang) {
+      recognitionLang = lang;
+      if (recognition) recognition.lang = lang;
+
+      const langs = {
+        'en-MY': document.getElementById('rec-lang-en'),
+        'zh-CN': document.getElementById('rec-lang-zh'),
+        'yue-Hant-HK': document.getElementById('rec-lang-yue')
+      };
+
+      Object.entries(langs).forEach(([key, btn]) => {
+        if (!btn) return;
+        btn.className = key === lang
+          ? 'px-3 py-2 rounded-xl text-xs font-bold bg-white text-forest-900 shadow-sm transition'
+          : 'px-3 py-2 rounded-xl text-xs font-bold text-cream-100 hover:text-white transition';
+      });
+
+      const labels = {
+        'en-MY': 'Voice Recognition: English (Malaysia)',
+        'zh-CN': '语音识别已切换：中文（普通话）',
+        'yue-Hant-HK': '語音識別已切換：廣東話'
+      };
+      showToast(labels[lang] || 'Language updated', 'info');
+    }
+
+    function toggleContinuousMode() {
+      continuousMode = !continuousMode;
+      const icon = document.getElementById('continuous-icon');
+      const label = document.getElementById('continuous-label');
+      const btn = document.getElementById('continuous-toggle-btn');
+
+      if (continuousMode) {
+        icon.className = 'fa-solid fa-repeat text-emerald-400';
+        label.textContent = 'Auto-Loop: ON';
+        btn.classList.add('border-emerald-400/50', 'bg-emerald-500/15');
+        showToast('Continuous conversation enabled • 连续对话已开启', 'info');
+      } else {
+        icon.className = 'fa-solid fa-repeat text-cream-200/60';
+        label.textContent = 'Auto-Loop: OFF';
+        btn.classList.remove('border-emerald-400/50', 'bg-emerald-500/15');
+        showToast('Single-command mode • 单次点单模式', 'info');
+      }
+    }
+
+    function toggleVoiceRecognition() {
+      if (!recognition) {
+        showToast('SpeechRecognition not supported in this browser. Try the quick command pills below!', 'warning');
+        document.getElementById('voice-text-fallback').focus();
+        return;
+      }
+
+      if (isListening) {
+        continuousMode = false;
+        document.getElementById('continuous-icon').className = 'fa-solid fa-repeat text-cream-200/60';
+        document.getElementById('continuous-label').textContent = 'Auto-Loop: OFF';
+        recognition.stop();
+      } else {
+        try {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          recognition.lang = recognitionLang;
+          recognition.start();
+        } catch (err) {
+          console.error(err);
+        }
+      }
+    }
+
+    function updateMicVisualState(active) {
+      const btn = document.getElementById('mic-trigger-btn');
+      const btnText = document.getElementById('mic-btn-text');
+      const waveform = document.getElementById('voice-waveform');
+      const status = document.getElementById('voice-status-text');
+
+      if (active) {
+        btn.classList.add('voice-pulse', 'bg-rose-600');
+        btn.classList.remove('bg-terracotta-500');
+        btnText.textContent = recognitionLang === 'en-MY' ? 'Listening... Tap to Stop' : '正在聆听... 点击停止';
+        waveform.classList.remove('hidden');
+        waveform.classList.add('flex');
+        status.textContent = 'Listening live • 请说出您的需求...';
+        status.className = 'text-[11px] text-rose-400 font-bold';
+      } else {
+        btn.classList.remove('voice-pulse', 'bg-rose-600');
+        btn.classList.add('bg-terracotta-500');
+        btnText.textContent = recognitionLang === 'en-MY' ? 'Start Voice Order' : '开始语音点单';
+        waveform.classList.add('hidden');
+        waveform.classList.remove('flex');
+        status.textContent = 'Ready to listen • 准备就绪';
+        status.className = 'text-[11px] text-emerald-400 font-medium';
+      }
+    }
+
+    function toggleTTS() {
+      ttsEnabled = !ttsEnabled;
+      const icon = document.getElementById('tts-icon');
+      const label = document.getElementById('tts-label');
+      if (ttsEnabled) {
+        icon.className = 'fa-solid fa-volume-high text-terracotta-400';
+        label.textContent = 'Voice Reply: ON';
+      } else {
+        icon.className = 'fa-solid fa-volume-xmark text-cream-200/50';
+        label.textContent = 'Voice Reply: OFF';
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakResponse(text, isChinese = false) {
+      document.getElementById('assistant-reply').textContent = text;
+      if (!ttsEnabled || !('speechSynthesis' in window)) {
+        resumeListeningIfContinuous();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const cleanSpeechText = text.replace(/[\u{1F300}-\u{1FAFF}]/gu, '');
+      const utterance = new SpeechSynthesisUtterance(cleanSpeechText);
+      utterance.lang = isChinese ? (recognitionLang === 'yue-Hant-HK' ? 'zh-HK' : 'zh-CN') : 'en-US';
+      utterance.rate = 1.03;
+      utterance.onend = () => {
+        resumeListeningIfContinuous();
+      };
+      utterance.onerror = () => {
+        resumeListeningIfContinuous();
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function resumeListeningIfContinuous() {
+      if (continuousMode && recognition && !isListening) {
+        setTimeout(() => {
+          if (continuousMode && !isListening) {
+            try {
+              recognition.lang = recognitionLang;
+              recognition.start();
+            } catch (e) {}
+          }
+        }, 350);
+      }
+    }
+
+    function runDemoPhrase(phrase) {
+      document.getElementById('live-transcript').textContent = `"${phrase}"`;
+      document.getElementById('voice-confidence-badge').classList.add('hidden');
+      handleVoiceIntent(phrase);
+    }
+
+    function processSimulatedCommand() {
+      const input = document.getElementById('voice-text-fallback');
+      const text = input.value.trim();
+      if (!text) return;
+      document.getElementById('live-transcript').textContent = `"${text}"`;
+      document.getElementById('voice-confidence-badge').classList.add('hidden');
+      handleVoiceIntent(text);
+      input.value = '';
+    }
+
+    function clearVoiceConsole() {
+      document.getElementById('live-transcript').textContent = '"Tap \'Start Voice Order\' or click any sample phrase..."';
+      document.getElementById('assistant-reply').textContent = 'Welcome to Petto Mato Pet Essentials Shop in Ipoh Garden South! Tell me what your furkid needs today. 🐾';
+      document.getElementById('voice-confidence-badge').classList.add('hidden');
+    }
+
+    function saveCartSnapshot() {
+      lastCartSnapshot = JSON.parse(JSON.stringify(cart));
+      document.getElementById('undo-voice-btn').classList.remove('hidden');
+    }
+
+    function undoLastVoiceAction() {
+      if (!lastCartSnapshot) return;
+      cart = lastCartSnapshot;
+      lastCartSnapshot = null;
+      document.getElementById('undo-voice-btn').classList.add('hidden');
+      updateCartUI();
+      renderProducts();
+      speakResponse('Last voice basket change undone! • 已撤销上一步语音操作。', uiLang === 'zh');
+      showToast('Reverted last voice basket change', 'info');
+    }
+
+    /**
+     * AI-Powered Voice Intent Engine (Gemini 3 Flash + Local Smart Fallback)
+     * Understands natural English, Mandarin & Cantonese:
+     * - Multi-item additions ("Add 2 Barf King chicken and 1 tofu litter")
+     * - Item removals / reductions ("Remove 1 Barf King", "去掉一包猫砂")
+     * - Clear basket / Check basket total / Open WhatsApp checkout
+     * - Pet symptom & nutrition advice + smart auto-recommendation
+     */
+    async function handleVoiceIntent(rawText) {
+      const text = rawText.trim();
+      const hasChinese = /[\u4e00-\u9fa5]/.test(text);
+      const thinkingEl = document.getElementById('ai-thinking-indicator');
+      thinkingEl.classList.remove('hidden');
+
+      try {
+        const aiResult = await queryGeminiVoiceParser(text);
+        thinkingEl.classList.add('hidden');
+
+        if (aiResult && aiResult.reply) {
+          executeStructuredVoiceActions(aiResult, hasChinese);
+          return;
+        }
+      } catch (err) {
+        thinkingEl.classList.add('hidden');
+      }
+
+      // Deterministic Local Bilingual NLP Fallback
+      handleLocalVoiceFallback(text, hasChinese);
+    }
+
+    async function queryGeminiVoiceParser(userUtterance) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const catalogSummary = PRODUCTS.map(p => ({
+        id: p.id,
+        nameEn: p.nameEn,
+        nameZh: p.nameZh,
+        category: p.category,
+        priceRM: p.price
+      }));
+
+      const currentBasketSummary = cart.map(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.productId);
+        return { id: item.productId, name: p ? p.nameEn : item.productId, qty: item.qty };
+      });
+
+      const systemPrompt = `You are Mato AI, the friendly bilingual (English, Mandarin, Cantonese) smart voice-ordering assistant for "Petto Mato Pet Essentials Shop" located at 17, Jalan S.A. Lingam, Ipoh Garden South, 31400 Ipoh, Perak (WhatsApp/Tel: +60 14-303 0997, Email: pettomatopet@gmail.com).
+Available catalog JSON: ${JSON.stringify(catalogSummary)}
+Current user basket JSON: ${JSON.stringify(currentBasketSummary)}
+
+Analyze the user's spoken request and return structured actions:
+- "add": add productId with qty
+- "remove": decrease/remove productId by qty
+- "clear_cart": empty the basket
+- "open_cart": open the basket drawer
+- "checkout_whatsapp": open the Checkout & Payment page when the user wants to pay/checkout (e.g. "我要付钱", "结账", "买单", "pay now", "checkout", "埋单")
+- "filter_category": filter catalog by category ("all", "raw", "food", "treats", "litter", "grooming")
+- "none": informational or recommendation reply only
+
+Rules:
+1. Reply in the SAME language the user spoke (English, Mandarin, or Cantonese), warm and concise (1-2 short sentences suitable for Text-to-Speech).
+2. If the user says they want to pay or checkout ("我要付钱", "我要结账", "pay now", "checkout"), use action type "checkout_whatsapp".
+3. If the user describes a pet symptom/need (e.g. itchy skin, tear stains, hairballs, bad breath, picky eater), recommend the best matching catalog item(s) and add them if requested.
+4. Always use exact product IDs from the catalog JSON.`;
+      const payload = {
+        contents: [{ parts: [{ text: userUtterance }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              actions: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    type: {
+                      type: "STRING",
+                      enum: ["add", "remove", "clear_cart", "open_cart", "checkout_whatsapp", "filter_category", "none"]
+                    },
+                    productId: { type: "STRING" },
+                    qty: { type: "INTEGER" },
+                    category: { type: "STRING" }
+                  },
+                  required: ["type"]
+                }
+              },
+              reply: { type: "STRING" }
+            },
+            required: ["actions", "reply"]
+          }
+        }
+      };
+
+      const delays = [1000, 2000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+          const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawJson) return null;
+          return JSON.parse(rawJson);
+        } catch (err) {
+          if (attempt === delays.length) return null;
+          await new Promise(r => setTimeout(r, delays[attempt]));
+        }
+      }
+      return null;
+    }
+
+    function executeStructuredVoiceActions(aiResult, hasChinese) {
+      let modifiedCart = false;
+
+      (aiResult.actions || []).forEach(act => {
+        if (act.type === 'add' && act.productId) {
+          const prod = PRODUCTS.find(p => p.id === act.productId);
+          if (prod) {
+            if (!modifiedCart) {
+              saveCartSnapshot();
+              modifiedCart = true;
+            }
+            const q = Math.max(1, Math.min(20, act.qty || 1));
+            addToCart(prod.id, q, true);
+          }
+        } else if (act.type === 'remove' && act.productId) {
+          const existing = cart.find(c => c.productId === act.productId);
+          if (existing) {
+            if (!modifiedCart) {
+              saveCartSnapshot();
+              modifiedCart = true;
+            }
+            const q = Math.max(1, act.qty || 1);
+            updateCartQty(act.productId, -q);
+          }
+        } else if (act.type === 'clear_cart') {
+          if (cart.length > 0) {
+            saveCartSnapshot();
+            cart = [];
+            updateCartUI();
+            renderProducts();
+          }
+        } else if (act.type === 'open_cart') {
+          toggleCartDrawer(true);
+        } else if (act.type === 'checkout_whatsapp') {
+          openCheckoutPage();
+        } else if (act.type === 'filter_category' && act.category) {
+          selectCategory(act.category);
+        }
+      });
+
+      if (modifiedCart) {
+        showToast(hasChinese ? '语音智能更新了购物篮 🐾' : 'Basket updated by Mato AI Voice 🐾', 'success');
+      }
+      speakResponse(aiResult.reply, hasChinese);
+    }
+
+    function handleLocalVoiceFallback(rawText, hasChinese) {
+      const text = rawText.toLowerCase().trim();
+
+      // Clear basket command
+      if (text.includes('clear cart') || text.includes('clear basket') || text.includes('empty cart') || text.includes('清空')) {
+        if (cart.length > 0) saveCartSnapshot();
+        cart = [];
+        updateCartUI();
+        renderProducts();
+        const reply = hasChinese ? '好的，已为您清空购物篮。' : 'Your pet basket has been cleared!';
+        speakResponse(reply, hasChinese);
+        return;
+      }
+
+      // Check basket total command
+      if (text.includes('total') || text.includes('how much') || text.includes('多少钱') || text.includes('总额') || text.includes('几多钱')) {
+        const totalPrice = cart.reduce((sum, item) => {
+          const p = PRODUCTS.find(prod => prod.id === item.productId);
+          return sum + (p ? p.price * item.qty : 0);
+        }, 0);
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        const reply = hasChinese
+          ? `您目前购物篮共有 ${totalQty} 件商品，总计 RM ${totalPrice.toFixed(2)}。`
+          : `You currently have ${totalQty} item${totalQty === 1 ? '' : 's'} in your basket totaling RM ${totalPrice.toFixed(2)}.`;
+        speakResponse(reply, hasChinese);
+        return;
+      }
+
+      // 2. Check Checkout / Payment Commands ("我要付钱", "结账", "pay now", "checkout")
+      if (
+        text.includes('pay') || text.includes('checkout') || text.includes('check out') || text.includes('payment') ||
+        text.includes('付钱') || text.includes('付款') || text.includes('结账') || text.includes('买单') || text.includes('埋单') || text.includes('给钱')
+      ) {
+        const opened = openCheckoutPage();
+        const reply = opened
+          ? (hasChinese
+              ? '好的！已为您跳转到结账付款页面，请核对订单并选择付款方式。'
+              : 'Opening the checkout & payment page for you now! Please review your order and choose a payment method.')
+          : (hasChinese
+              ? '您的购物篮目前还是空的哦，请先说出您想购买的宠物用品！'
+              : 'Your pet basket is currently empty—tell me which items you would like to add first!');
+        speakResponse(reply, hasChinese);
+        return;
+      }
+
+      if (
+        text.includes('open cart') || text.includes('open basket') || text.includes('whatsapp') ||
+        text.includes('购物车') || text.includes('购物篮')
+      ) {
+        toggleCartDrawer(true);
+        const reply = hasChinese
+          ? '已为您打开购物篮，您可以随时点击“去付钱结账”完成订单！'
+          : 'Opening your pet basket now! Tap "Proceed to Checkout" whenever you are ready to pay.';
+        speakResponse(reply, hasChinese);
+        return;
+      }
+
+      // 3. Remove item check
+      const isRemoveIntent = /\b(remove|delete|minus|less|drop)\b/.test(text) || /去掉|删除|减掉|不要|唔要/.test(text);
+
+      // 4. Parse Multi-Item Orders (split by "and", ",", "和", "跟", "还有")
+      const segments = text.split(/\b(?:and|with|plus)\b|,|，|和|跟|还有|以及/g).map(s => s.trim()).filter(Boolean);
+      const changedSummary = [];
+
+      segments.forEach(segment => {
+        const qty = extractQuantity(segment);
+        const matchedProduct = findBestProductMatch(segment);
+        if (matchedProduct) {
+          if (changedSummary.length === 0) saveCartSnapshot();
+          if (isRemoveIntent) {
+            updateCartQty(matchedProduct.id, -qty);
+          } else {
+            addToCart(matchedProduct.id, qty, true);
+          }
+          changedSummary.push({ product: matchedProduct, qty });
+        }
+      });
+
+      if (changedSummary.length === 0) {
+        const qty = extractQuantity(text);
+        const matchedProduct = findBestProductMatch(text);
+        if (matchedProduct) {
+          saveCartSnapshot();
+          if (isRemoveIntent) {
+            updateCartQty(matchedProduct.id, -qty);
+          } else {
+            addToCart(matchedProduct.id, qty, true);
+          }
+          changedSummary.push({ product: matchedProduct, qty });
+        }
+      }
+
+      if (changedSummary.length > 0) {
+        const itemsTextEn = changedSummary.map(i => `${i.qty}x ${i.product.nameEn}`).join(', ');
+        const itemsTextZh = changedSummary.map(i => `${i.qty}份 ${i.product.nameZh}`).join('、');
+
+        const reply = isRemoveIntent
+          ? (hasChinese ? `好的！已为您从购物篮移除：${itemsTextZh}。` : `Removed ${itemsTextEn} from your basket!`)
+          : (hasChinese ? `好的！已为您加入购物篮：${itemsTextZh}。还需要其他宠物用品吗？` : `Got it! Added ${itemsTextEn} to your basket. Anything else for your furkid?`);
+
+        speakResponse(reply, hasChinese);
+        showToast(hasChinese ? `${isRemoveIntent ? '已移除' : '已加入'}: ${itemsTextZh}` : `${isRemoveIntent ? 'Removed' : 'Added'}: ${itemsTextEn}`, 'success');
+      } else {
+        if (text.includes('raw') || text.includes('barf') || text.includes('生骨肉')) {
+          selectCategory('raw');
+          speakResponse(hasChinese ? '已为您展示 Barf King 生骨肉系列。' : 'Showing our Barf King raw diet collection!', hasChinese);
+        } else if (text.includes('litter') || text.includes('猫砂')) {
+          selectCategory('litter');
+          speakResponse(hasChinese ? '已为您筛选猫砂产品。' : 'Showing our natural cat litter options!', hasChinese);
+        } else if (text.includes('skin') || text.includes('itch') || text.includes('groom') || text.includes('shampoo') || text.includes('皮肤') || text.includes('痒') || text.includes('洗护')) {
+          saveCartSnapshot();
+          selectCategory('grooming');
+          addToCart('oatmeal-shampoo', 1, true);
+          speakResponse(hasChinese ? '针对敏感皮肤，为您推荐并加入了燕麦舒缓宠物沐浴露！' : 'For sensitive skin, I recommend and added our Oatmeal Soothing Pet Shampoo!', hasChinese);
+        } else {
+          const fallbackMsg = hasChinese
+            ? '抱歉没听清具体商品，您可以说“两包Barf King鸡肉”或“一袋豆腐猫砂”。'
+            : 'I didn’t catch a specific item—try saying "Add 2 Barf King chicken patties" or "1 tofu cat litter".';
+          speakResponse(fallbackMsg, hasChinese);
+        }
+      }
+    }
+
+    function extractQuantity(phrase) {
+      const digitMatch = phrase.match(/\b(\d+)\b/);
+      if (digitMatch) return Math.min(20, Math.max(1, parseInt(digitMatch[1], 10)));
+
+      const wordMap = {
+        'one': 1, 'a': 1, 'an': 1, 'single': 1,
+        'two': 2, 'couple': 2, 'double': 2,
+        'three': 3, 'four': 4, 'five': 5, 'six': 6,
+        '一': 1, '两': 2, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6
+      };
+
+      for (const [word, val] of Object.entries(wordMap)) {
+        if (/[\u4e00-\u9fa5]/.test(word)) {
+          if (phrase.includes(word)) return val;
+        } else {
+          const regex = new RegExp(`\\b${word}\\b`, 'i');
+          if (regex.test(phrase)) return val;
+        }
+      }
+      return 1;
+    }
+
+    function findBestProductMatch(phrase) {
+      let bestMatch = null;
+      let highestScore = 0;
+
+      PRODUCTS.forEach(product => {
+        let score = 0;
+        product.keywords.forEach(kw => {
+          if (phrase.includes(kw)) {
+            // Longer keyword matches carry higher specificity weight
+            score += kw.length * 2;
+          }
+        });
+        if (score > highestScore) {
+          highestScore = score;
+          bestMatch = product;
+        }
+      });
+
+      return highestScore > 0 ? bestMatch : null;
+    }
+
+    /**
+     * 7. SHOPPING CART & WHATSAPP CHECKOUT LOGIC
+     */
+    function addToCart(productId, qty = 1, silent = false) {
+      const existing = cart.find(item => item.productId === productId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ productId, qty });
+      }
+      updateCartUI();
+      renderProducts();
+
+      if (!silent) {
+        const prod = PRODUCTS.find(p => p.id === productId);
+        showToast(`Added ${qty}x ${prod.nameEn} to basket`, 'success');
+      }
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = cart.findIndex(item => item.productId === productId);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+      renderProducts();
+    }
+
+    function setFulfillment(method) {
+      fulfillmentMethod = method;
+      const pickupBtn = document.getElementById('fulfill-pickup');
+      const deliveryBtn = document.getElementById('fulfill-delivery');
+
+      if (method === 'pickup') {
+        pickupBtn.className = 'p-2.5 rounded-xl border-2 border-terracotta-500 bg-terracotta-50 text-left transition';
+        deliveryBtn.className = 'p-2.5 rounded-xl border border-cream-200 bg-cream-50 text-left hover:border-terracotta-300 transition';
+      } else {
+        deliveryBtn.className = 'p-2.5 rounded-xl border-2 border-terracotta-500 bg-terracotta-50 text-left transition';
+        pickupBtn.className = 'p-2.5 rounded-xl border border-cream-200 bg-cream-50 text-left hover:border-terracotta-300 transition';
+      }
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-drawer-backdrop');
+      if (open) {
+        renderCartItems();
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    /**
+     * DEDICATED CHECKOUT & PAYMENT PAGE LOGIC
+     */
+    function openCheckoutPage() {
+      if (cart.length === 0) {
+        showToast('Your basket is empty! Add items first • 购物篮为空，请先选购商品', 'warning');
+        return false;
+      }
+      toggleCartDrawer(false);
+      renderCheckoutSummary();
+      const modal = document.getElementById('checkout-page-modal');
+      modal.classList.remove('hidden');
+      return true;
+    }
+
+    function closeCheckoutPage() {
+      const modal = document.getElementById('checkout-page-modal');
+      modal.classList.add('hidden');
+    }
+
+    function selectPaymentMethod(method) {
+      selectedPaymentMethod = method;
+      document.querySelectorAll('.pay-opt-btn').forEach(btn => {
+        btn.className = 'pay-opt-btn p-3 rounded-xl border border-cream-200 bg-cream-50 hover:border-terracotta-300 text-left transition cursor-pointer';
+      });
+      const activeBtn = document.getElementById(`pay-opt-${method}`);
+      if (activeBtn) {
+        activeBtn.className = 'pay-opt-btn p-3 rounded-xl border-2 border-terracotta-500 bg-terracotta-50 text-left transition cursor-pointer';
+      }
+
+      const infoBox = document.getElementById('payment-instruction-box');
+      const details = {
+        duitnow: {
+          icon: 'fa-qrcode',
+          title: 'DuitNow QR Instant Payment',
+          desc: 'Confirm your order below to generate your order slip & receive Petto Mato’s official DuitNow QR via WhatsApp (+60 14-303 0997).'
+        },
+        fpx: {
+          icon: 'fa-building-columns',
+          title: 'Instant Bank Transfer (Maybank / CIMB / Public Bank)',
+          desc: 'Confirm your order below and our Ipoh store team will share our official business bank account details via WhatsApp.'
+        },
+        cash: {
+          icon: 'fa-money-bill-wave',
+          title: 'Pay at Store (Ipoh Garden South)',
+          desc: 'Reserve your items now and pay by Cash, Debit/Credit Card, or QR when picking up at 17, Jalan S.A. Lingam.'
+        }
+      };
+
+      const item = details[method] || details.duitnow;
+      infoBox.innerHTML = `
+        <div class="font-bold text-terracotta-700 flex items-center gap-1.5">
+          <i class="fa-solid ${item.icon}"></i>
+          <span>${item.title}</span>
+        </div>
+        <p class="text-forest-800/80 leading-relaxed">${item.desc}</p>
+      `;
+    }
+
+    function renderCheckoutSummary() {
+      const listEl = document.getElementById('checkout-items-list');
+      const fulfillBadge = document.getElementById('checkout-fulfill-badge');
+      const deliveryFeeEl = document.getElementById('checkout-delivery-fee');
+      let subtotal = 0;
+
+      listEl.innerHTML = cart.map(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.productId);
+        if (!p) return '';
+        const lineTotal = p.price * item.qty;
+        subtotal += lineTotal;
+        return `
+          <div class="flex items-center justify-between gap-2 py-2 border-b border-cream-100">
+            <div class="min-w-0">
+              <div class="font-bold text-forest-900 truncate">${p.icon} ${p.nameEn}</div>
+              <div class="text-[11px] text-forest-800/60">Qty: ${item.qty} × RM ${p.price.toFixed(2)}</div>
+            </div>
+            <span class="font-extrabold text-forest-900 shrink-0">RM ${lineTotal.toFixed(2)}</span>
+          </div>
+        `;
+      }).join('');
+
+      const isPickup = fulfillmentMethod === 'pickup';
+      fulfillBadge.textContent = isPickup ? 'Store Pickup' : 'Ipoh Delivery';
+      deliveryFeeEl.textContent = isPickup ? 'FREE (Pickup)' : 'Calculated on WhatsApp';
+      document.getElementById('checkout-subtotal').textContent = `RM ${subtotal.toFixed(2)}`;
+      document.getElementById('checkout-grand-total').textContent = `RM ${subtotal.toFixed(2)}`;
+    }
+
+    function confirmAndPayOrder() {
+      if (cart.length === 0) return;
+
+      const custName = document.getElementById('checkout-name').value.trim();
+      const custPhone = document.getElementById('checkout-phone').value.trim();
+      const custAddress = document.getElementById('checkout-address').value.trim();
+      const payLabels = {
+        duitnow: 'DuitNow QR',
+        fpx: 'Online Bank Transfer',
+        cash: 'Cash / Card at Store'
+      };
+
+      const extraDetails = [
+        `💳 Payment Method: ${payLabels[selectedPaymentMethod] || 'DuitNow QR'}`,
+        custName ? `👤 Name: ${custName}` : '',
+        custPhone ? `📞 Contact: ${custPhone}` : '',
+        custAddress ? `🏠 Address: ${custAddress}` : ''
+      ].filter(Boolean).join('\n');
+
+      const fullOrderMessage = `${buildOrderSlipText()}\n${extraDetails}`;
+      const encoded = encodeURIComponent(fullOrderMessage);
+
+      closeCheckoutPage();
+      showToast('Redirecting to WhatsApp payment confirmation... 🐾', 'success');
+      window.open(`https://wa.me/60143030997?text=${encoded}`, '_blank', 'noopener');
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => {
+        const p = PRODUCTS.find(prod => prod.id === item.productId);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+
+      document.getElementById('cart-badge').textContent = totalQty;
+      document.getElementById('cart-total-items').textContent = `${totalQty} item${totalQty === 1 ? '' : 's'}`;
+      document.getElementById('cart-total-price').textContent = `RM ${totalPrice.toFixed(2)}`;
+      renderCartItems();
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById('cart-items-container');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-full bg-cream-100 flex items-center justify-center text-3xl mb-3">🐶</div>
+            <h4 class="font-bold text-forest-900">Your pet basket is empty</h4>
+            <p class="text-xs text-forest-800/60 mt-1 max-w-xs">
+              Use the Smart Voice Assistant or browse our Barf King raw diets, treats & cat litter to add items!
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.productId);
+        if (!p) return '';
+        const lineTotal = (p.price * item.qty).toFixed(2);
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-white border border-cream-200 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-xl bg-cream-100 flex items-center justify-center text-2xl shrink-0">
+                ${p.icon}
+              </div>
+              <div class="min-w-0">
+                <h5 class="font-bold text-xs sm:text-sm text-forest-900 truncate">${p.nameEn}</h5>
+                <p class="text-[11px] text-forest-800/60">RM ${p.price.toFixed(2)} each</p>
+                <p class="text-xs font-extrabold text-terracotta-600 mt-0.5">RM ${lineTotal}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 bg-cream-50 border border-cream-200 rounded-xl p-1 shrink-0">
+              <button onclick="updateCartQty('${p.id}', -1)" class="w-6 h-6 rounded-lg bg-white text-forest-900 hover:bg-terracotta-500 hover:text-white text-xs font-bold flex items-center justify-center transition">
+                -
+              </button>
+              <span class="text-xs font-extrabold px-1.5">${item.qty}</span>
+              <button onclick="updateCartQty('${p.id}', 1)" class="w-6 h-6 rounded-lg bg-white text-forest-900 hover:bg-terracotta-500 hover:text-white text-xs font-bold flex items-center justify-center transition">
+                +
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildOrderSlipText() {
+      const note = document.getElementById('order-note').value.trim();
+      const fulfillLabel = fulfillmentMethod === 'pickup'
+        ? 'Store Pickup (17, Jalan S.A. Lingam, Ipoh Garden South)'
+        : 'Local Ipoh Delivery';
+
+      let total = 0;
+      const lines = cart.map((item, idx) => {
+        const p = PRODUCTS.find(prod => prod.id === item.productId);
+        const sub = p.price * item.qty;
+        total += sub;
+        return `${idx + 1}. ${p.nameEn} x${item.qty} — RM ${sub.toFixed(2)}`;
+      });
+
+      return [
+        `🐾 *NEW ORDER — Petto Mato Pet Essentials Shop*`,
+        `📍 Ipoh Garden South, 31400 Ipoh`,
+        `🚚 Method: ${fulfillLabel}`,
+        `--------------------------------`,
+        ...lines,
+        `--------------------------------`,
+        `💰 *Total: RM ${total.toFixed(2)}*`,
+        note ? `📝 Note: ${note}` : ''
+      ].filter(Boolean).join('\n');
+    }
+
+    function checkoutViaWhatsApp() {
+      if (cart.length === 0) {
+        showToast('Please add at least one item before sending your order!', 'warning');
+        return;
+      }
+      const message = encodeURIComponent(buildOrderSlipText());
+      window.open(`https://wa.me/60143030997?text=${message}`, '_blank', 'noopener');
+    }
+
+    function copyOrderSummary() {
+      if (cart.length === 0) {
+        showToast('Your basket is currently empty.', 'warning');
+        return;
+      }
+      const text = buildOrderSlipText();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('Order summary copied to clipboard!', 'success');
+    }
+
+    function copyStoreAddress() {
+      const address = 'Petto Mato Pet Essentials Shop, 17, Jalan S.A. Lingam, Ipoh Garden South (Taman Ipoh Selatan), 31400 Ipoh, Perak';
+      const textarea = document.createElement('textarea');
+      textarea.value = address;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('Store address copied! • 店铺地址已复制', 'success');
+    }
+
+    /**
+     * 8. NON-BLOCKING TOAST NOTIFICATION HELPER
+     */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const styles = {
+        success: 'bg-forest-900 text-white border-emerald-500/40',
+        warning: 'bg-amber-900 text-amber-50 border-amber-400/40',
+        info: 'bg-forest-800 text-cream-50 border-terracotta-400/40'
+      };
+
+      const icons = {
+        success: '<i class="fa-solid fa-circle-check text-emerald-400"></i>',
+        warning: '<i class="fa-solid fa-triangle-exclamation text-amber-400"></i>',
+        info: '<i class="fa-solid fa-paw text-terracotta-400"></i>'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.innerHTML = `${icons[type] || icons.info}<span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    /**
+     * 9. INITIALIZE APPLICATION ON WINDOW LOAD
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      const desktopSearch = document.getElementById('search-input');
+      if (desktopSearch) {
+        desktopSearch.addEventListener('input', filterProducts);
+      }
+      renderProducts();
+      updateCartUI();
+      initSpeechRecognition();
+    });
+  </script>
+</body>
+</html>
